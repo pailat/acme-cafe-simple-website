@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfcf8;
+  --foreground: #2d1b14;
+  --coffee-brown: #8b4513;
+  --coffee-light: #d2b48c;
+  --coffee-dark: #4a2c17;
+  --accent-green: #228b22;
+  --cream: #f5f5dc;
 }
 
 @theme inline {
@@ -10,17 +15,49 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-coffee-brown: var(--coffee-brown);
+  --color-coffee-light: var(--coffee-light);
+  --color-coffee-dark: var(--coffee-dark);
+  --color-accent-green: var(--accent-green);
+  --color-cream: var(--cream);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1a1a1a;
+    --foreground: #f5f5dc;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.coffee-gradient {
+  background: linear-gradient(135deg, var(--coffee-light) 0%, var(--coffee-brown) 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, var(--cream) 0%, #ffffff 50%, var(--coffee-light) 100%);
+}
+
+/* Estilos para el contenedor de pricing table mejorado */
+.pricing-table-container {
+  /* Asegurar que la tabla use todo el ancho disponible */
+  display: block;
+  width: 100%;
+}
+
+.pricing-table-container stripe-pricing-table {
+  /* Permitir que la tabla ocupe todo el ancho */
+  width: 100%;
+  display: block;
+}
+
+/* Responsive breakpoints para max-w-8xl personalizado */
+.max-w-8xl {
+  max-width: 96rem; /* 1536px */
 }
